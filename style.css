@@ -14,6 +14,8 @@
 
     .base
     {
+      display: grid;
+      grid-template-rows: repeat(4,1fr);
       position: relative;
       top: -50px;
       width: 100%;
@@ -22,6 +24,27 @@
       background: white;
       box-shadow: 0 8px 30px #00000010;
       /*position: fixed;　常時表示しておきたいButtonなどに追加*/
+      border: 2px solid #f76707;
+      border-radius: 5px;
+      background-color: #fff4e6;
+    }
+
+    .base > div {
+      border: 2px solid #ffa94d;
+      border-radius: 5px;
+      background-color: #ffd8a8;
+      padding: 1em;
+      color: #d9480f;
+    }
+
+    .box1{
+      grid-row-start: 1;
+      grid-row-end: 2;
+    }
+
+    .box2{
+      grid-row-start: 2;
+      grid-row-end: 5;
     }
 
     .app {
