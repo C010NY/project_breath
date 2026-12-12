@@ -48,10 +48,24 @@
       grid-row-end: 5;
       padding: 0px 20px 12px;
     }
+    .enemybox{
+      background: green;
+      height: 100%;
+      width: 100%;
+      grid-row-start: 2;
+      grid-row-end: 4;
+      grid-column-start: 2;
+      grid-column-end: 5;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+    }
 
     .screen{
       background: blue;
       height: 100%;
+      display: grid;
+      grid-template-rows: repeat(5,1fr);
+      grid-template-columns: repeat(5,1fr);
     }
 
     .parameter{
@@ -78,17 +92,24 @@
       align-items: center;
     }
     .enemy{
+      height: 100%;
       width: auto;
+      aspect-ratio: 1 / 1;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
       touch-action: manipulation;
     }
     .enemy[data-color="red"]{
-      background-image: ("images/slime_r.png");
+      background-image: url("./images/slime_r.png");
     }
     .enemy[data-color="blue"]{
-      background-image: ("images/slime_b.png");
+      background-image: url("images/slime_b.png");
     }
     .enemy[data-color="green"]{
-      background-image: ("images/slime_g.png");
+      background-image: url("images/slime_g.png");
     }
 
     @media(max-height:560px) {
