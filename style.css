@@ -93,7 +93,6 @@
     .enemy{
       height: 100%;
       width: auto;
-      aspect-ratio: 1 / 1;
       background-color: transparent;
       border: none;
       background-size: contain;
