@@ -7,7 +7,6 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif;
       background: gray;
-      color: #172033;
       overflow: hidden;
       touch-action: none;
     }
@@ -83,7 +82,7 @@
       height: auto;
       aspect-ratio: 16 / 9;
       background: gray;
-      box-shadow: 0 8px 30px #00000010;
+      /*box-shadow: 0 8px 30px #00000010;*/
     }
 
     .homeView{
