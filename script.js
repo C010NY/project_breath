@@ -5,11 +5,12 @@
   )*/
 
 
-  let defaultBreath = [4];
+  let defaultBreath = [2,4];
   let experimentBreath = [4];
 
   let count = 0;
-  const TRIALS = 3;
+  const TRIALS = 3;//一度のテストで何回やるか
+  const TEST= 3;//何度テストを行うか
   let mode = "baseline";
   let trial = 0, times = [], baseAvg = null, breathType = "", breathDesc = "", timer = null, breathCountdown = null, trialTimer = null, startTime = 0, waiting = false, correctCount = 0, mistakeCount = 0, falseStartCount = 0, reverse = false;
   let baseAccuracy = null, baseMistakes = 0, baseFalseStarts = 0;
@@ -75,10 +76,11 @@
 
     timer = null;
     breathCountdown = null;
+    document.getElementById("breathStart").disabled = true;
   }
   function beginTrials() {
     trial = 0; times = []; correctCount = 0; mistakeCount = 0; falseStartCount = 0;
-    show("playing"); 
+    show("playing");
   }
   function updateProgress() { document.getElementById("trialLabel").textContent = `${trial + 1} / ${TRIALS}`; document.getElementById("bar").style.width = (trial / TRIALS * 100) + "%" }
   function shuffleAnswerButtons() {
@@ -186,46 +188,43 @@
     let composite = Math.round(speedScore * (accuracy / 100) * 100) / 100;
 
     //if((mode == "baseline" && reverse == false)||(mode != "baseLine" && reverse == true))
-    if (count == 0) {
-      count += 1;
+    if (count  <= 1) {
       /*baseAvg = a;
       baseAccuracy = accuracy;
       baseMistakes = mistakeCount;
       baseFalseStarts = falseStartCount;*/
-      if(!reverse){
-        defaultBreath[0] = a;
-        defaultBreath[1] = accuracy;
-        defaultBreath[2] = mistakeCount;
-        defaultBreath[3] = falseStartCount;
+      if(count == 0){
+        defaultBreath[0,0] = a;
+        defaultBreath[0,1] = accuracy;
+        defaultBreath[0,2] = mistakeCount;
+        defaultBreath[0,3] = falseStartCount;
       }
-      else
-      {
+      if(count == 1){
         experimentBreath[0] = a;
         experimentBreath[1] = accuracy;
         experimentBreath[2] = mistakeCount;
         experimentBreath[3] = falseStartCount;
       }
-      if (!reverse) show("breathSelect");
-      else show("breathIntro_b");
+      if(count == 0)show("breathing");
+      else show("movie");
+      count++;
+      //if (!reverse) show("breathSelect");
+      //else show("breathIntro_b");
     } else {
+      defaultBreath[1,0] = a;
+      defaultBreath[1,1] = accuracy;
+      defaultBreath[1,2] = mistakeCount;
+      defaultBreath[1,3] = falseStartCount;
 
-      if(reverse){
-        defaultBreath[0] = a;
-        defaultBreath[1] = accuracy;
-        defaultBreath[2] = mistakeCount;
-        defaultBreath[3] = falseStartCount;
-      }
-      else
-      {
-        experimentBreath[0] = a;
-        experimentBreath[1] = accuracy;
-        experimentBreath[2] = mistakeCount;
-        experimentBreath[3] = falseStartCount;
-      }
+      let ave = (defaultBreath[1,0] + defaultBreath[0,0]) / 2.0;
+      if(ave > experimentBreath[0])document.getElementById("win").textContent = "通常の呼吸の方が良い結果が出ました！";
+      else document.getElementById("win").textContent = "4-4-4呼吸の方が良い結果が出ました！";
+      document.getElementById("aveDefault").textContent = "通常の呼吸: " + ave;
+      document.getElementById("aveExperiment").textContent = "4-4-4呼吸: " + experimentBreath[0];
 
-      document.getElementById("afterLabel").textContent = breathType || "選択した呼吸法";
-      document.getElementById("baseResult").textContent = defaultBreath[0] !== null ? defaultBreath[0] + " ms" : "測定不能";
-      document.getElementById("afterResult").textContent = experimentBreath[0] !== null ? experimentBreath[0] + " ms" : "測定不能";
+      //document.getElementById("afterLabel").textContent = breathType || "選択した呼吸法";
+      /*document.getElementById("defaultBreath").textContent = defaultBreath[0] !== null ? defaultBreath[0] + " ms" : "測定不能";
+      document.getElementById("experimentBreath").textContent = experimentBreath[0] !== null ? experimentBreath[0] + " ms" : "測定不能";
     
       const d = (defaultBreath[0] !== null && experimentBreath[0] !== null) ? defaultBreath[0] - experimentBreath[0] : null;
       const pct = (d !== null && defaultBreath[0]) ? d / defaultBreath[0] * 100 : null;
@@ -262,7 +261,7 @@
         `<b>普通の呼吸法</b>：正解率 ${defaultBreath[1]}% ／ ミス ${defaultBreath[2]}回 ／ フライング ${defaultBreath[3]}回<br>` +
         `<b>${breathType}</b>：正解率 ${experimentBreath[1]}% ／ ミス ${experimentBreath[2]}回 ／ フライング ${experimentBreath[3]}回<br>` +
         `変化率：${pct !== null ? pct.toFixed(1) + "%" : "比較不能"}（プラスは速くなったことを表します）<br>` +
-        `逆順：${reverse}（呼吸後の速さ×正解率。科学的な標準指標ではありません）`;
+        `逆順：${reverse}（呼吸後の速さ×正解率。科学的な標準指標ではありません）`;*/
 
       show("result");
     }
@@ -282,24 +281,26 @@
     show("breathIntro");
   }
   function startBreathing() {
-    if (!breathType) {
+    /*if (!breathType) {
       show("breathSelect");
       return;
-    }
+    }*/
+    document.getElementById("breathStart").disabled = true;
 
     clearInterval(timer);
     clearInterval(breathCountdown);
     timer = null;
     breathCountdown = null;
 
-    show("breathing");
-    document.getElementById("breathName").textContent = breathType;
+    //show("breathing");
+    //document.getElementById("breathName").textContent = breathType;
     let phase = 0;
-    const pattern = breathType === "4-4-4"
+    const pattern = [{label: "吸う",sec: 4,cls: "inhale"},{label: "止める",sec: 4,cls: "inhale"},{label: "吐く",sec: 4,cls: "exhale"},{label: "止める",sec: 4,cls: "exhale"}];
+    /*const pattern = breathType === "4-4-4"
       ? [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "止める", sec: 4, cls: "" }, { label: "吐く", sec: 4, cls: "exhale" }]
       : breathType === "4-7-8"
         ? [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "止める", sec: 7, cls: "" }, { label: "吐く", sec: 8, cls: "exhale" }]
-        : [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "吐く", sec: 8, cls: "exhale" }];
+        : [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "吐く", sec: 8, cls: "exhale" }];*/
     const cycle = pattern.reduce((n, p) => n + p.sec, 0);
 
     function updateBreath() {
@@ -326,7 +327,7 @@
     }, 1000);
   }
 
-  function startBreathing_b() {
+  /*function startBreathing_b() {
 
     clearInterval(timer);
     clearInterval(breathCountdown);
@@ -348,7 +349,7 @@
       if (sec_b <= 0) finishBreathing();
 
     }, 1000);
-  }
+  }*/
 
   function finishBreathing() {
     clearInterval(timer);
@@ -356,11 +357,20 @@
     timer = null;
     breathCountdown = null;
     //mode="after";
-    if (reverse == false) document.getElementById("afterBreathText").textContent =
-      `${breathType}を1分間体験しました。これから、呼吸後の「色の認識 → ボタン位置の確認 → タップ」の選択反応課題を5回行います。`;
-    show("afterBreathIntro");
+    /*if (reverse == false) document.getElementById("afterBreathText").textContent =
+      `${breathType}を1分間体験しました。これから、呼吸後の「色の認識 → ボタン位置の確認 → タップ」の選択反応課題を5回行います。`;*/
+    //show("afterBreathIntro");
+    beginTrials(); 
+    startTrial()
   }
 
   function skipBreathing() { finishBreathing() }
+
+  function skipMovie(){
+    beginTrials(); 
+    startTrial()
+  }
+
+  function returnHome(){show("home");}
 
   function startDebug() { }

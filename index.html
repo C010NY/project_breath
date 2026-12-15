@@ -32,19 +32,25 @@
             </section>
 
             <section id="breathing" class="defaultWindow screen">
-                <div class="breath"></div>
-                <button class="skipButton">SKIP</button>
+                <div id="breathCount">sec</div>
+                <div id="breathInstruction">instruction</div>
+                <div class="breath" id="breathCircle"></div>
+                <button class="startButton" id="breathStart" onclick="startBreathing()">START</button>
+                <button class="skipButton" onclick="skipBreathing()">SKIP</button>
             </section>
 
             <section id="movie" class="defaultWindow screen">
-                <button class="skipButton">SKIP</button>
+                <div>映像！</div>
+                <div>SKIPで次に進める</div>
+                <button class="skipButton" onclick="skipMovie()">SKIP</button>
             </section>
 
             <section id="result" class="resultWindow screen">
-                <div class="text head">result</div>
-                <div class="text body">result</div>
-                <div class="text body">result</div>
-                <div class="text body">result</div>
+                <div class="text head" id="win">通常の呼吸の方が良い結果が出ました！</div>
+                <div class="text body" id="aveDefault">result</div>
+                <div class="text body" id="aveExperiment">result</div>
+                <div class="text body" id="method">4-4-4呼吸を体験しました</div>
+                <button class="text button" onclick="returnHome()">return</button>
             </section>
         </div>
         <script src="script.js"></script>
