@@ -6,10 +6,19 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif;
-      background: #f5f7fb;
+      background: gray;
       color: #172033;
       overflow: hidden;
       touch-action: none;
+    }
+
+    .title{
+      white-space: nowrap;
+      height: auto;
+      grid-row-start: 3;
+      grid-column-start: 5;
+      grid-column-end: 3;
+      font-size: 8cqw;
     }
 
     .resultWindow{
@@ -149,8 +158,8 @@
       background: yellow;
       height: 100%;
       width: 100%;
-      grid-row-start: 2;
-      grid-row-end: 4;
+      grid-row-start: 3;
+      grid-row-end: 5;
       grid-column-start: 2;
       grid-column-end: 5;
       display: grid;
