@@ -78,7 +78,7 @@
     }
 
     .window{
-      width: 100%;
+      width: 80%;
       height: auto;
       aspect-ratio: 16 / 9;
       background: gray;
