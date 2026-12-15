@@ -160,7 +160,7 @@
       width: 100%;
       grid-row-start: 3;
       grid-row-end: 5;
-      grid-column-start: 2;
+      grid-column-start: 1;
       grid-column-end: 5;
       display: grid;
       grid-template-columns: repeat(3,1fr);
@@ -176,7 +176,7 @@
       height: 100%;
       display: grid;
       grid-template-rows: repeat(5,1fr);
-      grid-template-columns: repeat(5,1fr);
+      grid-template-columns: repeat(3,1fr);
     }
 
     .parameter{
