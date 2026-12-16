@@ -156,8 +156,10 @@
       setTimeout(finishMeasure, 2000);
     }
   }
-
-  function answer(selected) {
+  function answer(selected){
+    setTimeout(() => {answer_after(selected)},1500);
+  }
+  async function answer_after(selected) {
     if (startTime === 0) return;
 
     const ms = performance.now() - startTime;
