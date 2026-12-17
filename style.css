@@ -35,10 +35,174 @@
       height: 100%;
       width: 100%;
       display: grid;
-      grid-template-rows: repeat(4,1fr);
-      grid-template-columns: repeat(3,1fr);
+      grid-template-rows: repeat(7,1fr);
       background: white;
+    }
+    .resultUp{
+      grid-row-start: 1;
+      grid-row-end: 5;
+      height: 100%;
+      width: 100%;
       padding: 5%;
+    }
+    .resultUpWindow{
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: repeat(2,1fr);
+      grid-template-columns: 0.5fr 1.75fr 1.5fr 1fr;
+      container-type: inline-size;
+    }
+    .cup{
+      grid-row-start: 2;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/cup_ag.png");
+    }  
+    .totalScore{
+      grid-row-start: 1;
+      grid-row-end: 2;
+      grid-column-start: 1;
+      grid-column-end: 3;
+      font-size: 5cqw;
+      display: flex;
+      text-align: left;
+      align-items: end;
+    }
+    .score{
+      grid-row-start: 2;
+      grid-row-end: 3;
+      grid-column-start: 2;
+      font-size: 8cqw;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+    }
+    .breathMethod{
+      grid-row-start: 1;
+      grid-column-start: 3;
+      font-size: 8cqw;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+      text-decoration: underline;
+      text-decoration-color: red;
+      text-decoration-thickness: 10%;
+      text-underline-offset: 0.1em; 
+    }
+    .breathScore{
+      grid-row-start: 2;
+      grid-column-start: 3;
+      font-size: 8cqw;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+      text-decoration: underline;
+      text-decoration-color: red;
+      text-decoration-thickness: 10%;
+      text-underline-offset: 0.1em; 
+    }
+    .nohou{
+      grid-row-start: 1;
+      grid-column-start: 4;
+      font-size: 4cqw;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: end;
+    }
+    .gayoi{
+      grid-column-start: 4;
+      grid-row-start: 2;
+      font-size: 3cqw;
+      display: flex;
+      text-align: left;
+      align-items: end;
+    }
+    .resultDown{
+      grid-row-start: 5;
+      grid-row-end: 8;
+      height: 100%;
+      width: 100%;
+      background: red;
+      display: grid;
+      grid-template-columns: 1fr 3fr 1fr;
+      grid-template-rows: repeat(2 , 1fr);
+      container-type: inline-size;
+    }
+    .resultCup_1{
+      grid-column-start: 1;
+      grid-row-start: 1;
+      height: 80%;
+      width: 80%;
+      margin: 10%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/cup_ag.png");
+    }
+    .resultCup_2{
+      grid-column-start: 1;
+      grid-row-start: 2;
+      height: 80%;
+      width: 80%;
+      margin: 10%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/cup_ag.png");
+    }
+    .resultText_1{
+      grid-column-start: 2;
+      grid-row-start: 1;
+      height: 80%;
+      width: 80%;
+      background-color: white;
+      border-radius: 5%;
+      margin: 2%;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+      font-size: 3cqw;
+    }
+    .resultText_2{
+      grid-column-start: 2;
+      grid-row-start: 2;
+      height: 80%;
+      width: 80%;
+      background-color: white;
+      border-radius: 5%;
+      margin: 2%;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+      font-size: 3cqw;
+    }
+    .resultHome{
+      grid-column-start: 3;
+      grid-column-end: 4;
+      grid-row-start: 1;
+      grid-row-end: 3;
+      width: 80%;
+      height: 60%;
+      border: none;
+      background: white;
+      border-radius: 10%;
+      position: relative;
+      top: 20%;
+      left: -8%;
     }
 
     .text{
