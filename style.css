@@ -216,7 +216,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      background-image: url("./images/background.jpg");
+      background-image: url("./images/background.JPG");
       height: 100%;
       display: grid;
       grid-template-rows: repeat(5,1fr);
@@ -313,6 +313,10 @@
       background-image: url("./images/slime_r_g.png");
       background-color: red;
     }
+    .answer[data-color="red"].escape{
+      background-image: url("./images/escape.png");
+      background-color: red;
+    }
     .answer[data-color="blue"]{
       background-image: url("images/slime_b.png");
       background-color: blue;
@@ -325,6 +329,10 @@
       background-image: url("images/slime_b_g.png");
       background-color: blue;
     }
+    .answer[data-color="blue"].escape{
+      background-image: url("images/escape.png");
+      background-color: blue;
+    }
     .answer[data-color="yellow"]{
       background-image: url("images/slime_y.png");
       background-color: yellow;
@@ -335,6 +343,10 @@
     }
     .answer[data-color="yellow"].guard{
       background-image: url("images/slime_y_g.png");
+      background-color: yellow;
+    }
+    .answer[data-color="yellow"].escape{
+      background-image: url("images/escape.png");
       background-color: yellow;
     }
 

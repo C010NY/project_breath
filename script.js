@@ -81,6 +81,8 @@
     timer = null;
     breathCountdown = null;
     document.getElementById("breathStart").disabled = true;
+
+    scoreUpdate();
   }
   function beginTrials() {
     trial = 0; times = []; correctCount = 0; mistakeCount = 0; falseStartCount = 0;
@@ -167,27 +169,28 @@
     }
   }
   function scoreUpdate(){
-    document.getElementById("score").textContent = "SCORE " + score;
+    document.getElementById("score").textContent = `SCORE ${score}`;
   }
   function answer(selected){
     const targetClass = document.getElementById("target").className;
     if(selected == `none`){
       document.querySelectorAll(".answer").forEach(b => b.classList.add("escape"));
-      setTimeout(() => {answer_after(selected)},1500);
+      setTimeout(() => {answer_after(selected)},2000);
     }
     else if(selected == targetClass){
+      let time = performance.now() - startTime;
       clearTimeout(timerId);
       document.querySelector(`[data-color="${selected}"]`).classList.add("cut");
-      score += 5000 - (performance.now - startTime);
+      score = Math.trunc(score +  (5000 - time));
       scoreUpdate();
-      setTimeout(() => {answer_after(selected)},1500);
+      setTimeout(() => {answer_after(selected)},2000);
     }
     else{
       clearTimeout(timerId);
       document.querySelector(`[data-color="${selected}"]`).classList.add("guard");
       score -= 1000;
       scoreUpdate();
-      setTimeout(() => {answer_after(selected)},1500);
+      setTimeout(() => {answer_after(selected)},2000);
     }
   }
   async function answer_after(selected) {
