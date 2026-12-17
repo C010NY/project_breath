@@ -8,6 +8,7 @@
   let defaultBreath = [2,4];
   let experimentBreath = [4];
 
+  let score = 0;
   let count = 0;
   const TRIALS = 3;//一度のテストで何回やるか
   const TEST= 3;//何度テストを行うか
@@ -15,6 +16,8 @@
   let trial = 0, times = [], baseAvg = null, breathType = "", breathDesc = "", timer = null, breathCountdown = null, trialTimer = null, startTime = 0, waiting = false, correctCount = 0, mistakeCount = 0, falseStartCount = 0, reverse = false;
   let baseAccuracy = null, baseMistakes = 0, baseFalseStarts = 0;
   let participantCode = "",age = "";
+
+  let timerId = 0;
 
   function show(id) { document.querySelectorAll(".screen").forEach(x => x.classList.remove("active")); document.getElementById(id).classList.add("active") }
   function avg(a) { return a.reduce((x, y) => x + y, 0) / a.length }
@@ -64,6 +67,7 @@
   */
   function reset() {
     //mode = "baseline";
+    score = 0;
     count = 0;
     times = [];
     baseAvg = null;
@@ -126,11 +130,16 @@
     let t = document.getElementById("target");
     //t.className = "ready"; t.textContent = "待って…";
     //document.getElementById("measureMessage").textContent = "色が出るまで待って！";
-    let delay = 2000 + Math.random() * 3000;//待ち時間の変更
-    trialTimer = setTimeout(() => showColor(), delay);
+    let delay = 1000 + Math.random() * 3000;//待ち時間の変更
+    setTimeout(() => {
+      document.getElementById("enemyscreen").classList.add("exclamation");
+      trialTimer = setTimeout(() => showColor(), delay);
+    },3000);
+
   }
 
   function showColor() {
+    document.getElementById("enemyscreen").classList.remove("exclamation");
     waiting = false;
     const colors = [["red", "赤"], ["blue", "青"], ["yellow", "黄"]];
     const c = colors[Math.floor(Math.random() * 3)];
@@ -142,6 +151,7 @@
     startTime = performance.now();
     //document.getElementById("measureMessage").textContent = "色を確認 → 対応するボタンを探す → 押して！";
     document.querySelectorAll(".answer").forEach(b => b.disabled = false);
+    timerId = setTimeout(() => {answer('none');},5000);
   }
 
   function nextTrial() {
@@ -156,15 +166,29 @@
       setTimeout(finishMeasure, 2000);
     }
   }
+  function scoreUpdate(){
+    document.getElementById("score").textContent = "SCORE " + score;
+  }
   function answer(selected){
     const targetClass = document.getElementById("target").className;
-    if(selected == targetClass){
+    if(selected == `none`){
+      document.querySelectorAll(".answer").forEach(b => b.classList.add("escape"));
+      setTimeout(() => {answer_after(selected)},1500);
+    }
+    else if(selected == targetClass){
+      clearTimeout(timerId);
       document.querySelector(`[data-color="${selected}"]`).classList.add("cut");
+      score += 5000 - (performance.now - startTime);
+      scoreUpdate();
+      setTimeout(() => {answer_after(selected)},1500);
     }
     else{
+      clearTimeout(timerId);
       document.querySelector(`[data-color="${selected}"]`).classList.add("guard");
+      score -= 1000;
+      scoreUpdate();
+      setTimeout(() => {answer_after(selected)},1500);
     }
-    setTimeout(() => {answer_after(selected)},1500);
   }
   async function answer_after(selected) {
     if (startTime === 0) return;
@@ -177,6 +201,12 @@
     document.getElementById("answerButtons").classList.add("hidden");
     document.getElementById("target").className = "ready";
 
+    if(selected == `none`){
+      mistakeCount++;
+      document.querySelectorAll(".answer").forEach(b => b.classList.remove("escape"));
+      nextTrial();
+      return;
+    }
     if (selected !== targetClass) {
       mistakeCount++;
       document.querySelector(`[data-color="${selected}"]`).classList.remove("guard");
@@ -229,9 +259,9 @@
 
       let ave = (defaultBreath[1,0] + defaultBreath[0,0]) / 2.0;
       if(ave > experimentBreath[0])document.getElementById("win").textContent = "通常の呼吸の方が良い結果が出ました！";
-      else document.getElementById("win").textContent = "4-4-4呼吸の方が良い結果が出ました！";
+      else document.getElementById("win").textContent = "4-7-8呼吸の方が良い結果が出ました！";
       document.getElementById("aveDefault").textContent = "通常の呼吸: " + ave;
-      document.getElementById("aveExperiment").textContent = "4-4-4呼吸: " + experimentBreath[0];
+      document.getElementById("aveExperiment").textContent = "4-7-8呼吸: " + experimentBreath[0];
 
       //document.getElementById("afterLabel").textContent = breathType || "選択した呼吸法";
       /*document.getElementById("defaultBreath").textContent = defaultBreath[0] !== null ? defaultBreath[0] + " ms" : "測定不能";
@@ -306,7 +336,7 @@
     //show("breathing");
     //document.getElementById("breathName").textContent = breathType;
     let phase = 0;
-    const pattern = [{label: "吸う",sec: 4,cls: "inhale"},{label: "止める",sec: 4,cls: "inhale"},{label: "吐く",sec: 4,cls: "exhale"},{label: "止める",sec: 4,cls: "exhale"}];
+    const pattern = [{label: "吸う",sec: 4,cls: "inhale"},{label: "止める",sec: 7,cls: "inhale"},{label: "吐く",sec: 8,cls: "exhale"}];
     /*const pattern = breathType === "4-4-4"
       ? [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "止める", sec: 4, cls: "" }, { label: "吐く", sec: 4, cls: "exhale" }]
       : breathType === "4-7-8"
@@ -329,7 +359,7 @@
     clearInterval(timer); clearInterval(breathCountdown);
     updateBreath();
     timer = setInterval(updateBreath, 1000);
-    let sec = 60;
+    let sec = 57;
     document.getElementById("breathCount").textContent = sec;
     breathCountdown = setInterval(() => {
       sec--;

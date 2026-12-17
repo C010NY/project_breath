@@ -11,6 +11,17 @@
       touch-action: none;
     }
 
+    .exclamation{
+      height: 100%;
+      width: 100%;
+      background-color: black;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/exclamation_mark.png");
+    }
+
     .title{
       white-space: nowrap;
       height: auto;
@@ -90,9 +101,11 @@
     }
     .breath.inhale{
       transform: scale(1.35);
+      transition: transform 4s ease-in-out;
     }
     .breath.exhale{
-      transform: scale(.78)
+      transform: scale(.78);
+      transition: transform 8s ease-in-out;
     }
 
     .skipButton{
@@ -209,6 +222,16 @@
       grid-template-rows: repeat(5,1fr);
       grid-template-columns: repeat(3,1fr);
     }
+    .enemyscreen.exclamation{
+      height: 100%;
+      width: 100%;
+      background-color: black;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/exclamation_mark.png");
+    }
 
     .parameter{
       grid-column-start: 1;
@@ -274,6 +297,9 @@
       background-position: center;
       background-repeat: no-repeat;
       touch-action: manipulation;
+    }
+    .answer.escape{
+      background-color: white;
     }
     .answer[data-color="red"]{
       background-image: url("./images/slime_r.png");
