@@ -157,6 +157,13 @@
     }
   }
   function answer(selected){
+    const targetClass = document.getElementById("target").className;
+    if(selected == targetClass){
+      document.querySelector(`[data-color="${selected}"]`).classList.add("cut");
+    }
+    else{
+      document.querySelector(`[data-color="${selected}"]`).classList.add("guard");
+    }
     setTimeout(() => {answer_after(selected)},1500);
   }
   async function answer_after(selected) {
@@ -172,12 +179,14 @@
 
     if (selected !== targetClass) {
       mistakeCount++;
+      document.querySelector(`[data-color="${selected}"]`).classList.remove("guard");
       //document.getElementById("measureMessage").textContent = "不正解としてカウントしました。";
       nextTrial();
       return;
     }
 
     correctCount++;
+    document.querySelector(`[data-color="${selected}"]`).classList.remove("cut");
     times.push(ms);
     //document.getElementById("measureMessage").textContent = `正解！ ${Math.round(ms)} ms`;
     nextTrial();
