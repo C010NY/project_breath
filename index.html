@@ -10,9 +10,8 @@
         <div class="app window">
 
             <section id="home" class="homeView screen active">
-                <div class="title">コキュウクエスト</div>
-                <div class="homeSentence">Touch To Start</div>
-                <button class="homeButton" onclick="beginTrials(); startTrial()"></button>
+                <button class="homeStart" onclick="beginTrials(); startTrial()"></button>
+                <button class="homeExplain"></button>
             </section>
 
             <section id="playing" class="base screen">
@@ -29,6 +28,18 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <section class="chooseWindow screen">
+                <button class="method_1">
+                    <div class="m_1">4-4-4呼吸</div>
+                </button>
+                <button class="method_2">
+                    <div class="m_2">4-7-8呼吸</div>
+                </button>
+                <button class="method_3">
+                    <div class="m_3">丹田呼吸法</div>
+                </button>
             </section>
 
             <section id="breathing" class="defaultWindow screen">
@@ -51,7 +62,7 @@
                     <div class = "cup"></div>
                     <div class = "totalScore">TOTAL SCORE</div>
                     <div class = "score">100000</div>
-                    <div class = "breathMethod">通常呼吸</div>
+                    <div class = "breathMethod">4-7-8呼吸</div>
                     <div class = "breathScore">3000</div>
                     <div class = "nohou">の方が</div>
                     <div class = "gayoi">いい結果が出ました</div>
@@ -63,7 +74,7 @@
                     <div class = "resultText_1">通常呼吸: </div>
                     <div class = "resultText_2">4-7-8呼吸: </div>
                     <div class = "resultHome">
-                        <button class = "homeButton"></button>
+                        <button class = "homeButton" onclick="show(`home`)"></button>
                     </div>
                 </div>
             </section>

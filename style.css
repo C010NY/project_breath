@@ -9,6 +9,129 @@
       background: gray;
       overflow: hidden;
       touch-action: none;
+    }    
+    
+    .homeView{
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      border: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/title.png");
+      grid-template-columns: repeat(7,1fr);
+      grid-template-rows: repeat(6,1fr);
+    }
+    
+    .homeStart{
+      grid-row-start: 4;
+      grid-column-start: 4;
+      width: 200%;
+      height: 200%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/button_s.png");
+
+    }
+    .homeExplain{
+      grid-row-start: 4;
+      grid-column-start: 6;
+      width: 200%;
+      height: 200%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/button_b.png");
+
+    }
+
+    .chooseWindow{
+      height: 100%;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      grid-template-rows: repeat(3,1fr);
+      grid-template-columns: repeat(3,1fr);
+      padding: 5%;
+      background: white;
+    }
+    .method_1{
+      grid-row-start: 1;
+      grid-row-end: 3;
+      grid-column-start: 1;
+      grid-column-end: 2;
+      height: 90%;
+      width: 90%;
+      background: gray;
+      padding: 5%;
+      border-radius: 5%;
+      container-type: inline-size;
+    }
+    .m_1{
+      height: 100%;
+      width: 100%;
+      background: white;
+      border-radius: 5%;
+      font-size: 20px;
+      color: black;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+    }
+    .method_2{
+      grid-row-start: 1;
+      grid-row-end: 3;
+      grid-column-start: 2;
+      grid-column-end: 3;
+      height: 90%;
+      width: 90%;
+      background: gray;
+      padding: 5%;
+      border-radius: 5%;
+      container-type: inline-size;
+    }
+    .m_2{
+      height: 100%;
+      width: 100%;
+      background: white;
+      border-radius: 5%;
+      font-size: 20px;
+      color: black;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+    }
+    .method_3{
+      grid-row-start: 1;
+      grid-row-end: 3;
+      grid-column-start: 3;
+      grid-column-end: 4;
+      height: 90%;
+      width: 90%;
+      background: gray;
+      padding: 5%;
+      border-radius: 5%;
+      container-type: inline-size;
+    }
+    .m_3{
+      height: 100%;
+      width: 100%;
+      background: white;
+      border-radius: 5%;
+      font-size: 20cqw;
+      color: black;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
     }
 
     .exclamation{
@@ -294,21 +417,6 @@
       /*box-shadow: 0 8px 30px #00000010;*/
     }
 
-    .homeView{
-      width: 100%;
-      height: 100%;
-      background-color: white;
-      /*background-color: transparent;
-      border: none;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-image: url("./images/background.jpg");
-      */
-      grid-template-columns: repeat(7,1fr);
-      grid-template-rows: repeat(6,1fr);
-      container-type: inline-size;
-    }
     .homeButton{
       grid-row-start: 1;
       grid-row-end: 7;
@@ -318,6 +426,10 @@
       height: 100%;
       background-color: transparent;
       border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/return.png");
     }
     .homeSentence{
       white-space: nowrap;
