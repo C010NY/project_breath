@@ -63,10 +63,15 @@
                 <button class="skipButton" onclick="skipBreathing()">SKIP</button>
             </section>
 
-            <section id="movie" class="defaultWindow screen">
-                <div>映像！</div>
-                <div>SKIPで次に進める</div>
-                <button class="skipButton" onclick="skipMovie()">SKIP</button>
+            <section id="movie" class="movieWindow screen">
+                <div class="movieImage_1"></div>
+                <div class="movieBox">
+                    <div class="movieBox_In">
+                        <div class="movieBox_In_In" id="movieSec">60</div>
+                    </div>
+                    <button class="movieSkip" onclick="skipMovie()"></button>
+                </div>
+                <div class="movieImage_2"></div>
             </section>
 
             <section id="result" class="resultWindow screen">

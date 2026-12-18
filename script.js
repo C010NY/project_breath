@@ -20,6 +20,9 @@
 
   let timerId = 0;
 
+  let timer_b = null;
+  let breathCountdown_b = null;
+
   function show(id) { document.querySelectorAll(".screen").forEach(x => x.classList.remove("active")); document.getElementById(id).classList.add("active") }
   function avg(a) { return a.reduce((x, y) => x + y, 0) / a.length }
   //function showNamespace(){show("namespace");}
@@ -79,9 +82,15 @@
     clearInterval(breathCountdown);
     clearTimeout(trialTimer);
 
+    clearInterval(timer_b);
+    clearInterval(breathCountdown_b);
+
     timer = null;
     breathCountdown = null;
     document.getElementById("breathStart").disabled = true;
+
+    timer_b = null;
+    breathCountdown_b = null;
   }
   function beginTrials() {
     trial = 0; times = []; correctCount = 0; mistakeCount = 0; falseStartCount = 0;
@@ -251,7 +260,10 @@
         experimentBreath[3] = falseStartCount;
       }
       if(count == 0)show("breathing");
-      else show("movie");
+      else {
+        show("movie");
+        startDefault();
+      }
       count++;
       //if (!reverse) show("breathSelect");
       //else show("breathIntro_b");
@@ -380,6 +392,20 @@
       if (sec <= 0) finishBreathing();
     }, 1000);
   }
+  function startDefault() {
+    clearInterval(timer_b);
+    clearInterval(breathCountdown_b);
+    timer_b = null;
+    breathCountdown_b = null;
+    clearInterval(timer_b); clearInterval(breathCountdown_b);
+    let sec = 60;
+    document.getElementById("movieSec").textContent = sec;
+    breathCountdown_b = setInterval(() => {
+      sec--;
+      document.getElementById("movieSec").textContent = Math.max(sec, 0);
+      if (sec <= 0) finishDefault();
+    }, 1000);
+  }
 
   /*function startBreathing_b() {
 
@@ -415,7 +441,14 @@
       `${breathType}を1分間体験しました。これから、呼吸後の「色の認識 → ボタン位置の確認 → タップ」の選択反応課題を5回行います。`;*/
     //show("afterBreathIntro");
     beginTrials(); 
-    startTrial()
+    startTrial();
+  }
+  function finishDefault() {
+    clearInterval(timer_b);
+    clearInterval(breathCountdown_b);
+    timer_b = null;
+    breathCountdown_b = null;
+    skipMovie();
   }
 
   function skipBreathing() { finishBreathing() }
