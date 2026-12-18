@@ -264,11 +264,11 @@
       document.getElementById("allScore").textContent = score;
       if(ave > scoreContener[1]){
         document.getElementById("method").textContent = "通常の呼吸";
-        documnet.getElementById("changeScore").textContent = ave - scoreContener[1];
+        document.getElementById("changeScore").textContent = ave - scoreContener[1];
       }
       else{ 
         document.getElementById("method").textContent = "4-7-8呼吸";
-        documnet.getElementById("changeScore").textContent = scoreContener[1] - ave;
+        document.getElementById("changeScore").textContent = scoreContener[1] - ave;
       }
       document.getElementById("changeScore").textContent = 
       document.getElementById("defaultScore").textContent = ave;
