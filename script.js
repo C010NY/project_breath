@@ -176,9 +176,10 @@
       setTimeout(() => {answer_after(selected)},1500);
     }
     else if(selected == targetClass){
+      let time = Math.trunc((performance.now() - startTime)/10) * 10;
       clearTimeout(timerId);
       document.querySelector(`[data-color="${selected}"]`).classList.add("cut");
-      score += 5000 - (performance.now - startTime);
+      score += 5000 - time;
       scoreUpdate();
       setTimeout(() => {answer_after(selected)},1500);
     }
