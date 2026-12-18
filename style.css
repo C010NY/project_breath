@@ -99,7 +99,7 @@
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
-      background-image: url("./images/left.jpg");
+      background-image: url("./images/left.png");
     }
     .explain_return_2{
       grid-row-start: 1;
