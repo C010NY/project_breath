@@ -86,7 +86,7 @@
     clearInterval(timer_b);
     clearInterval(breathCountdown_b);
 
-    resetCup();
+    //resetCup();
 
     timer = null;
     breathCountdown = null;
@@ -97,7 +97,7 @@
   }
   function beginTrials() {
     trial = 0; times = []; correctCount = 0; mistakeCount = 0; falseStartCount = 0;
-    resetCup();
+    //resetCup();
     show("playing");
   }
   function updateProgress() { document.getElementById("trialLabel").textContent = `${trial + 1} / ${TRIALS}`; document.getElementById("bar").style.width = (trial / TRIALS * 100) + "%" }
