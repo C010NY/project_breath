@@ -4,10 +4,10 @@
     "sb_publishable_wEK-1CWE2Lcmr570BOLb7w_VCggTgGd"
   )*/
 
-
   let defaultBreath = [2,4];
   let experimentBreath = [4];
   let scoreContener = [3];
+  let cup = [3];
 
   let score = 0;
   let count = 0;
@@ -22,6 +22,7 @@
 
   let timer_b = null;
   let breathCountdown_b = null;
+
 
   function show(id) { document.querySelectorAll(".screen").forEach(x => x.classList.remove("active")); document.getElementById(id).classList.add("active") }
   function avg(a) { return a.reduce((x, y) => x + y, 0) / a.length }
@@ -85,6 +86,8 @@
     clearInterval(timer_b);
     clearInterval(breathCountdown_b);
 
+    resetCup();
+
     timer = null;
     breathCountdown = null;
     document.getElementById("breathStart").disabled = true;
@@ -94,6 +97,7 @@
   }
   function beginTrials() {
     trial = 0; times = []; correctCount = 0; mistakeCount = 0; falseStartCount = 0;
+    resetCup();
     show("playing");
   }
   function updateProgress() { document.getElementById("trialLabel").textContent = `${trial + 1} / ${TRIALS}`; document.getElementById("bar").style.width = (trial / TRIALS * 100) + "%" }
@@ -456,6 +460,20 @@
   function skipMovie(){
     beginTrials(); 
     startTrial()
+  }
+
+  function resetCup(){
+    if(cup[0] == 1)document.getElementById("cup").classList.remove("au");
+    else if(cup[0] == 2)document.getElementById("cup").classList.remove("ag");
+    else if(cup[0] == 3)document.getElementById("cup").classList.remove("cu");
+
+    if(cup[1] == 1)document.getElementById("cup_1").classList.remove("au");
+    else if(cup[1] == 2)document.getElementById("cup_1").classList.remove("ag");
+    else if(cup[1] == 3)document.getElementById("cup_1").classList.remove("cu");
+
+    if(cup[2] == 1)document.getElementById("cup_2").classList.remove("au");
+    else if(cup[2] == 2)document.getElementById("cup_2").classList.remove("ag");
+    else if(cup[2] == 3)document.getElementById("cup_2").classList.remove("cu");
   }
 
   function returnHome(){show("home");}

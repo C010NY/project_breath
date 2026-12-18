@@ -297,15 +297,6 @@
       grid-template-rows: repeat(2,1fr);
       grid-template-columns: 0.5fr 1.75fr 1.5fr 1fr;
     }
-    .cup{
-      grid-row-start: 2;
-      background-color: transparent;
-      border: none;
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-image: url("./images/cup_ag.png");
-    }  
     .totalScore{
       grid-row-start: 1;
       grid-row-end: 2;
@@ -380,6 +371,23 @@
       grid-template-rows: repeat(2 , 1fr);
       container-type: inline-size;
     }
+    .cup{
+      grid-row-start: 2;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .cup.au{
+      background-image: url("./images/cup_au.png");
+    }
+    .cup.ag{
+      background-image: url("./images/cup_ag.png");
+    }
+    .cup.cu{
+      background-image: url("./images/cup_cu.png");
+    }
     .resultCup_1{
       grid-column-start: 1;
       grid-row-start: 1;
@@ -391,7 +399,15 @@
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
+    }
+    .resultCup_1.au{
+      background-image: url("./images/cup_au.png");
+    }
+    .resultCup_1.ag{
       background-image: url("./images/cup_ag.png");
+    }
+    .resultCup_1.cu{
+      background-image: url("./images/cup_cu.png");
     }
     .resultCup_2{
       grid-column-start: 1;
@@ -404,7 +420,15 @@
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
+    }
+    .resultCup_2.au{
+      background-image: url("./images/cup_au.png");
+    }
+    .resultCup_2.ag{
       background-image: url("./images/cup_ag.png");
+    }
+    .resultCup_2.cu{
+      background-image: url("./images/cup_cu.png");
     }
     .resultText_1{
       grid-column-start: 2;
