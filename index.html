@@ -9,7 +9,7 @@
     <body>
         <div class="app window">
 
-            <section id="home" class="homeView screen">
+            <section id="home" class="homeView screen active">
                 <button class="homeStart" onclick="beginTrials(); startTrial()"></button>
                 <button class="homeExplain" onclick="show('breathSystem_1')"></button>
             </section>
@@ -55,16 +55,18 @@
                 </button>
             </section>
 
-            <section id="breathing" class="defaultWindow screen active">
-                <div id="breathCount">sec</div>
-                <div id="breathInstruction">instruction</div>
+            <section id="breathing" class="defaultWindow screen">
+                <div  class="breathTime">
+                    <div id="breathCount" class="breathTime_In">57</div>
+                </div>
+                <div id="breathInstruction"></div>
                 <div class="breathFrame">
                     <div class="breathFrameIn">
                         <div class="breath" id="breathCircle"></div>
                     </div>
                 </div>
                 <button class="startButton" id="breathStart" onclick="startBreathing()">START</button>
-                <button class="skipButton" onclick="skipBreathing()">SKIP</button>
+                <button class="skipButton" onclick="skipBreathing()"></button>
             </section>
 
             <section id="movie" class="movieWindow screen">

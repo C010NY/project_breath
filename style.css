@@ -550,6 +550,7 @@
       width: 80%;
       background: gray;
       border: none;
+      font-size: 7cqw;
       border-radius: 10%;
       margin: 25% 0% 0% 0%;
     }
@@ -561,6 +562,7 @@
       grid-template-columns: repeat(3,1fr);
       grid-template-rows: repeat(3,1fr);
       background: #F3FFDA;
+      container-type: inline-size;
     }
 
     .breathFrame{
@@ -571,7 +573,7 @@
       display: grid;
       place-items: center;
       background: gray;
-      border-radius: 20%;
+      border-radius:10%;
     }
     .breathFrameIn{
       height: 90%;
@@ -579,7 +581,7 @@
       display: grid;
       place-items: center;
       background: white;
-      border-radius: 20%;
+      border-radius: 10%;
     }
     .breath{
       height: 30%;
@@ -588,34 +590,59 @@
       border-radius: 50%;
       background: #b4e0fd;
       border: none;
+      /*
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
       background-image: url("./images/lung.png");
+      */
 
       transition: transform 4s ease-in-out;
     }
     .breath.inhale{
-      transform: scale(1.35);
+      transform: scale(2.5);
       transition: transform 4s ease-in-out;
     }
     .breath.exhale{
       transform: scale(.78);
       transition: transform 8s ease-in-out;
     }
+    .breathTime{
+      grid-row: 1;
+      grid-column: 1;
+      height: 80%;
+      width: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: gray;
+      display: grid;
+      place-items: center;
+      container-type: inline-size;
+    }
+    .breathTime_In{
+      height: 80%;
+      width: 80%;
+      background-color: white;
+      border-radius: 50%;
+      font-size: 65cqw;
+      display: flex;
+      text-align: center;
+      align-items: center;
+    }
 
     .skipButton{
       grid-row-start: 1;
       grid-column-start: 3;
       margin: -20% 0% 0% 40%;
-      height: 40%;
-      width: 40%;
+      height: 10%;
+      width: 10%;
       border-radius: 15%;
       background: gray;
       display: flex;
       justify-content: center;
       align-items: center;
-      border: none;
+      background: transparent;
+      color: white;
     }
 
     .window{
