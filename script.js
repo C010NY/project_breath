@@ -7,6 +7,7 @@
 
   let defaultBreath = [2,4];
   let experimentBreath = [4];
+  let scoreContener = [3];
 
   let score = 0;
   let count = 0;
@@ -236,12 +237,14 @@
       baseMistakes = mistakeCount;
       baseFalseStarts = falseStartCount;*/
       if(count == 0){
+        scoreContener[0] = score;
         defaultBreath[0,0] = a;
         defaultBreath[0,1] = accuracy;
         defaultBreath[0,2] = mistakeCount;
         defaultBreath[0,3] = falseStartCount;
       }
       if(count == 1){
+        scoreContener[1] = score - scoreContener[0];
         experimentBreath[0] = a;
         experimentBreath[1] = accuracy;
         experimentBreath[2] = mistakeCount;
@@ -253,16 +256,16 @@
       //if (!reverse) show("breathSelect");
       //else show("breathIntro_b");
     } else {
+      scoreContener[2] = score - scoreContener[1] - scoreContener[0];
       defaultBreath[1,0] = a;
       defaultBreath[1,1] = accuracy;
       defaultBreath[1,2] = mistakeCount;
       defaultBreath[1,3] = falseStartCount;
 
-      let ave = (defaultBreath[1,0] + defaultBreath[0,0]) / 2.0;
-      if(ave > experimentBreath[0])document.getElementById("win").textContent = "通常の呼吸の方が良い結果が出ました！";
-      else document.getElementById("win").textContent = "4-7-8呼吸の方が良い結果が出ました！";
-      document.getElementById("aveDefault").textContent = "通常の呼吸: " + ave;
-      document.getElementById("aveExperiment").textContent = "4-7-8呼吸: " + experimentBreath[0];
+      let ave = (scoreContener[0] + scoreContener[2]) / 2.0;
+      document.getElementById("allScore").textContent = score;
+      if(ave > scoreContener[1])document.getElementById("method").textContent = "通常の呼吸";
+      else document.getElementById("method").textContent = "4-7-8呼吸";
 
       //document.getElementById("afterLabel").textContent = breathType || "選択した呼吸法";
       /*document.getElementById("defaultBreath").textContent = defaultBreath[0] !== null ? defaultBreath[0] + " ms" : "測定不能";

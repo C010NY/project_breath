@@ -9,7 +9,7 @@
     <body>
         <div class="app window">
 
-            <section id="home" class="homeView screen active">
+            <section id="home" class="homeView screen">
                 <button class="homeStart" onclick="beginTrials(); startTrial()"></button>
                 <button class="homeExplain"></button>
             </section>
@@ -56,14 +56,14 @@
                 <button class="skipButton" onclick="skipMovie()">SKIP</button>
             </section>
 
-            <section id="result" class="resultWindow screen">
+            <section id="result" class="resultWindow screen active">
                 <div class="resultUp">
                     <div class = "resultUpWindow">
                     <div class = "cup"></div>
                     <div class = "totalScore">TOTAL SCORE</div>
-                    <div class = "score">100000</div>
-                    <div class = "breathMethod">4-7-8呼吸</div>
-                    <div class = "breathScore">3000</div>
+                    <div class = "score" id="allScore">100000</div>
+                    <div class = "breathMethod" id="method">4-7-8呼吸</div>
+                    <div class = "breathScore" id="changeScore">3000</div>
                     <div class = "nohou">の方が</div>
                     <div class = "gayoi">いい結果が出ました</div>
                     </div>
@@ -71,8 +71,14 @@
                 <div class="resultDown">
                     <div class = "resultCup_1"></div>
                     <div class = "resultCup_2"></div>
-                    <div class = "resultText_1">通常呼吸: </div>
-                    <div class = "resultText_2">4-7-8呼吸: </div>
+                    <div class = "resultText_1">
+                        <div>通常呼吸 : </div>
+                        <div id="defaultScore">10000</div>       
+                    </div>
+                    <div class = "resultText_2">
+                        <div>4-7-8呼吸 : </div>
+                        <div id="478Score">10000</div>       
+                    </div>
                     <div class = "resultHome">
                         <button class = "homeButton" onclick="show(`home`)"></button>
                     </div>

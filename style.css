@@ -450,7 +450,7 @@
       border: 2px solid #f76707;
       */
       border-radius: 5px;
-      background-color: white;
+      background-color: #F3FFDA;
       padding: 20px;
     }
 
@@ -529,7 +529,7 @@
       display: grid;
       place-items: center;
       /*background-color: transparent;*/
-      background-color: white;
+      background-color: #F3FFDA;
       border: none;
       background-size: contain;
       background-position: center;
@@ -539,7 +539,7 @@
 
     #target.ready{
       background-image: url("./images/slime.png");
-      background-color: white;
+      background-color: #F3FFDA;
     }
     #target.red{
       background-image: url("./images/slime_r.png");
@@ -566,16 +566,13 @@
     .answer{
       height: 100%;
       width: auto;
-      background-color: white;
+      background-color: #F3FFDA;
       /*background-color: transparent;*/
       border: none;
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
       touch-action: manipulation;
-    }
-    .answer.escape{
-      background-color: white;
     }
     .answer[data-color="red"]{
       background-image: url("./images/slime_r.png");
@@ -587,6 +584,10 @@
     }
     .answer[data-color="red"].guard{
       background-image: url("./images/slime_r_g.png");
+      background-color: red;
+    }
+    .answer[data-color="red"].escape{
+      background-image: url("./images/escape.png");
       background-color: red;
     }
     .answer[data-color="blue"]{
@@ -601,6 +602,10 @@
       background-image: url("images/slime_b_g.png");
       background-color: blue;
     }
+    .answer[data-color="blue"].escape{
+      background-image: url("images/escape.png");
+      background-color: blue;
+    }
     .answer[data-color="yellow"]{
       background-image: url("images/slime_y.png");
       background-color: yellow;
@@ -611,6 +616,10 @@
     }
     .answer[data-color="yellow"].guard{
       background-image: url("images/slime_y_g.png");
+      background-color: yellow;
+    }
+    .answer[data-color="yellow"].escape{
+      background-image: url("images/escape.png");
       background-color: yellow;
     }
 
