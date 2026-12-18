@@ -266,6 +266,8 @@
       document.getElementById("allScore").textContent = score;
       if(ave > scoreContener[1])document.getElementById("method").textContent = "通常の呼吸";
       else document.getElementById("method").textContent = "4-7-8呼吸";
+      document.getElementById("defaultScore").textContent = ave;
+      document.getElementById("478Score").textContent = scoreContener[2];
 
       //document.getElementById("afterLabel").textContent = breathType || "選択した呼吸法";
       /*document.getElementById("defaultBreath").textContent = defaultBreath[0] !== null ? defaultBreath[0] + " ms" : "測定不能";
