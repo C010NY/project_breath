@@ -174,12 +174,14 @@
     const targetClass = document.getElementById("target").className;
     if(selected == `none`){
       document.querySelectorAll(".answer").forEach(b => b.classList.add("escape"));
+      document.querySelectorAll(".answer").forEach(b => b.disabled = true);
       setTimeout(() => {answer_after(selected)},1500);
     }
     else if(selected == targetClass){
       let time = Math.trunc((performance.now() - startTime)/10) * 10;
       clearTimeout(timerId);
       document.querySelector(`[data-color="${selected}"]`).classList.add("cut");
+      document.querySelectorAll(".answer").forEach(b => b.disabled = true);
       score += 5000 - time;
       scoreUpdate();
       setTimeout(() => {answer_after(selected)},1500);
@@ -187,6 +189,7 @@
     else{
       clearTimeout(timerId);
       document.querySelector(`[data-color="${selected}"]`).classList.add("guard");
+      document.querySelectorAll(".answer").forEach(b => b.disabled = true);
       setTimeout(() => {answer_after(selected)},1500);
     }
   }
@@ -197,7 +200,6 @@
     const targetClass = document.getElementById("target").className;
     startTime = 0;
     trial++;
-    document.querySelectorAll(".answer").forEach(b => b.disabled = true);
     document.getElementById("answerButtons").classList.add("hidden");
     document.getElementById("target").className = "ready";
 

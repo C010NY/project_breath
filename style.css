@@ -10,6 +10,16 @@
       overflow: hidden;
       touch-action: none;
     }    
+
+    .explainWindow{
+      height: 100%;
+      width: 100%;
+      background: white;
+    }
+    .explain_1{}
+    .explain_2{}
+    .explainRight{}
+    .explainLeft{}
     
     .homeView{
       width: 100%;
