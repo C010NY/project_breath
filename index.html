@@ -11,11 +11,20 @@
 
             <section id="home" class="homeView screen active">
                 <button class="homeStart" onclick="beginTrials(); startTrial()"></button>
-                <button class="homeExplain"></button>
+                <button class="homeExplain" onclick="show('breathSystem_1')"></button>
             </section>
 
-            <section id="breathSystem" class="explainWindow screen">
-
+            <section id="breathSystem_1" class="explainWindow screen">
+                <div class="explain_1"></div>
+                <button class="explain_return_1" onclick="show('home')"></button>
+                <div class="explain_text_1">副交感神経</div>
+                <button class="explainRight" onclick="show('breathSystem_2')"></button>
+            </section>
+            <section id="breathSystem_2" class="explainWindow screen">
+                <div class="explain_2"></div>
+                <button class="explain_return_2" onclick="show('home')"></button>
+                <div class="explain_text_2">パフォーマンス</div>
+                <button class="explainLeft" onclick="show('breathSystem_1')"></button>
             </section>
 
             <section id="playing" class="base screen">

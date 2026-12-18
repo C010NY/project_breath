@@ -14,12 +14,124 @@
     .explainWindow{
       height: 100%;
       width: 100%;
-      background: white;
+      background: #F3FFDA;
+      display: grid;
+      grid-template-rows: repeat(4,1fr);
+      grid-template-columns: repeat(2,1fr);
     }
-    .explain_1{}
-    .explain_2{}
-    .explainRight{}
-    .explainLeft{}
+    .explain_1{
+      grid-row-start: 1;
+      grid-row-end: 5;
+      grid-column-start: 1;
+      height: 100%;
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/image_f.JPEG");
+    }
+    .explainRight{
+      grid-row-start: 4;
+      grid-row-end: 5;
+      grid-column-start: 2;
+      height: 100%;
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/right.PNG");
+    }
+    .explain_return_1{
+      grid-row-start: 1;
+      grid-row-end: 3;
+      grid-column-start: 2;
+      height: 50%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/batu-mark.png");
+      position: relative;
+      left: 30%;
+    }
+    .explain_text_1{
+      grid-row-start: 2;
+      grid-row-end: 4;
+      grid-column-start: 2;
+      container-type: inline-size;
+      height: 100%;
+      width: 100%;
+      background: transparent;
+      border-radius: 5%;
+      font-size: 8cqw;
+      color: black;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+    }
+    .explain_2{
+      grid-row-start: 1;
+      grid-row-end: 5;
+      grid-column-start: 2;
+      height: 100%;
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/image_p.JPEG");
+    }
+    .explainLeft{
+      grid-row-start: 4;
+      grid-row-end: 5;
+      grid-column-start: 1;
+      height: 100%;
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/left.jpg");
+    }
+    .explain_return_2{
+      grid-row-start: 1;
+      grid-row-end: 3;
+      grid-column-start: 1;
+      height: 50%;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/batu-mark.png");
+      position: relative;
+      left: -30%;
+    }
+    .explain_text_2{
+      grid-row-start: 2;
+      grid-row-end: 4;
+      grid-column-start: 1;
+      container-type: inline-size;
+      height: 100%;
+      width: 100%;
+      background: transparent;
+      border-radius: 5%;
+      font-size: 8cqw;
+      color: black;
+      display: flex;
+      white-space: nowrap;
+      text-align: left;
+      align-items: center;
+
+    }
     
     .homeView{
       width: 100%;
