@@ -278,19 +278,19 @@
       defaultBreath[1,2] = mistakeCount;
       defaultBreath[1,3] = falseStartCount;
 
-      let ave = (scoreContener[0] + scoreContener[2]) / 2.0;
+      let ave_d = Math.trunc(((scoreContener[0] / defaultBreath[0,1]) + (scoreContener[2] / defaultBreath[1,1])) / 2);
+      let ave_e = Math.trunc(scoreContener[1] / experimentBreath[1]);
       document.getElementById("allScore").textContent = score;
-      if(ave > scoreContener[1]){
+      if(ave_d > ave_e){
         document.getElementById("method").textContent = "通常の呼吸";
-        document.getElementById("changeScore").textContent = ave - scoreContener[1];
+        document.getElementById("changeScore").textContent = ave_d - ave_e;
       }
       else{ 
         document.getElementById("method").textContent = "4-7-8呼吸";
-        document.getElementById("changeScore").textContent = scoreContener[1] - ave;
+        document.getElementById("changeScore").textContent = ave_e - ave_d;
       }
-      document.getElementById("changeScore").textContent = 
-      document.getElementById("defaultScore").textContent = ave;
-      document.getElementById("478Score").textContent = scoreContener[1];
+      document.getElementById("defaultScore").textContent = ave_d;
+      document.getElementById("478Score").textContent = ave_e;
 
       //document.getElementById("afterLabel").textContent = breathType || "選択した呼吸法";
       /*document.getElementById("defaultBreath").textContent = defaultBreath[0] !== null ? defaultBreath[0] + " ms" : "測定不能";
