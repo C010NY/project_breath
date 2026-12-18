@@ -589,7 +589,9 @@
       background: #F3FFDA;
       container-type: inline-size;
     }
-
+    .instruction{
+      font-size: 8cqw;
+    }
     .breathFrame{
       grid-row-start: 2;
       grid-column-start: 2;
