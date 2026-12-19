@@ -286,11 +286,17 @@
         document.getElementById("changeScore").textContent = ave_d - ave_e;
       }
       else{ 
-        document.getElementById("method").textContent = "4-7-8呼吸";
+        if(document.getElementById("breathName").textContent == "4-4-4")document.getElementById("method").textContent = "4-4-4呼吸";
+        else if(document.getElementById("breathName").textContent == "4-7-8")document.getElementById("method").textContent = "4-7-8呼吸";
+        else document.getElementById("method").textContent = "丹田呼吸";
         document.getElementById("changeScore").textContent = ave_e - ave_d;
       }
       document.getElementById("defaultScore").textContent = ave_d;
       document.getElementById("478Score").textContent = ave_e;
+
+      if(document.getElementById("breathName").textContent == "4-4-4")document.getElementById("methodName").textContent = "4-4-4呼吸 : ";
+      else if(document.getElementById("breathName").textContent == "4-7-8")document.getElementById("methodName").textContent = "4-7-8呼吸 : ";
+      else document.getElementById("methodName").textContent = "丹田呼吸 : ";
 
       //document.getElementById("afterLabel").textContent = breathType || "選択した呼吸法";
       /*document.getElementById("defaultBreath").textContent = defaultBreath[0] !== null ? defaultBreath[0] + " ms" : "測定不能";
