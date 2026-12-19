@@ -184,6 +184,7 @@
     document.getElementById("score").textContent = "SCORE " + score;
   }
   function answer(selected){
+    clearTimeout(timerId);
     const targetClass = document.getElementById("target").className;
     if(selected == `none`){
       document.querySelectorAll(".answer").forEach(b => b.classList.add("escape"));
