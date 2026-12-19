@@ -263,7 +263,7 @@
         experimentBreath[2] = mistakeCount;
         experimentBreath[3] = falseStartCount;
       }
-      if(count == 0)show("breathing");
+      if(count == 0)show("choosing");
       else {
         show("movie");
         startDefault();
@@ -350,11 +350,19 @@
     document.getElementById("breathIntroDesc").textContent = desc + " 1分間行ったあと、呼吸後の測定に進みます。";
     show("breathIntro");
   }
-  function startBreathing() {
-    /*if (!breathType) {
-      show("breathSelect");
+  function breathingWindow(breathType){
+    if (!breathType) {
+      show("choosing");
       return;
-    }*/
+    }
+    show("breathing");
+    document.getElementById("breathName").textContent = breathType;
+    document.getElementById("selectBreath").disabled = false;
+  }
+  function startBreathing() {
+    document.getElementById("selectBreath").disabled = true;
+    breathType = document.getElementById("breathName").textContent;
+
     document.getElementById("breathStart").disabled = true;
 
     clearInterval(timer);
@@ -362,16 +370,20 @@
     timer = null;
     breathCountdown = null;
 
-    //show("breathing");
+    show("breathing");
     //document.getElementById("breathName").textContent = breathType;
     let phase = 0;
-    const pattern = [{label: "吸う",sec: 4,cls: "inhale"},{label: "止める",sec: 7,cls: "inhale"},{label: "吐く",sec: 8,cls: "exhale"}];
-    /*const pattern = breathType === "4-4-4"
-      ? [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "止める", sec: 4, cls: "" }, { label: "吐く", sec: 4, cls: "exhale" }]
+    //const pattern = [{label: "吸う",sec: 4,cls: "inhale"},{label: "止める",sec: 7,cls: "inhale"},{label: "吐く",sec: 8,cls: "exhale"}];
+    const pattern = breathType === "4-4-4"
+      ? [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "止める", sec: 4, cls: "inhale" }, { label: "吐く", sec: 4, cls: "exhale" }]
       : breathType === "4-7-8"
-        ? [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "止める", sec: 7, cls: "" }, { label: "吐く", sec: 8, cls: "exhale" }]
-        : [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "吐く", sec: 8, cls: "exhale" }];*/
+        ? [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "止める", sec: 7, cls: "inhale" }, { label: "吐く", sec: 8, cls: "exhale8" }]
+        : [{ label: "吸う", sec: 4, cls: "inhale" }, { label: "吐く", sec: 8, cls: "exhale8" }];
     const cycle = pattern.reduce((n, p) => n + p.sec, 0);
+    /*
+    if(breathType == "4-4-4"){document.getElementById("breathCircle").classList.add("yonyonyon");}
+    else if(breathType == "4-7-8"){document.getElementById("breathCircle").classList.add("yonnanahati");}
+    else {document.getElementById("breathCircle").classList.add("tanden");}*/
 
     function updateBreath() {
       const pos = phase % cycle;
@@ -388,12 +400,12 @@
     clearInterval(timer); clearInterval(breathCountdown);
     updateBreath();
     timer = setInterval(updateBreath, 1000);
-    let sec = 57;
+    let sec = 60;
     document.getElementById("breathCount").textContent = sec;
     breathCountdown = setInterval(() => {
       sec--;
       document.getElementById("breathCount").textContent = Math.max(sec, 0);
-      if (sec <= 0) finishBreathing();
+      if (sec <= 0) finishBreathing(breathType);
     }, 1000);
   }
   function startDefault() {
@@ -435,7 +447,10 @@
     }, 1000);
   }*/
 
-  function finishBreathing() {
+  function finishBreathing(breathType) {
+    /*if(breathType == "4-4-4")document.getElementById("breathCircle").classList.remove("yonyonyon");
+    if(breathType == "4-7-8")document.getElementById("breathCircle").classList.remove("yonnanahati");
+    if(breathType == "丹田呼吸法")document.getElementById("breathCircle").classList.remove("tanden");*/
     clearInterval(timer);
     clearInterval(breathCountdown);
     timer = null;
@@ -455,7 +470,7 @@
     skipMovie();
   }
 
-  function skipBreathing() { finishBreathing() }
+  function skipBreathing() { finishBreathing("none") }
 
   function skipMovie(){
     beginTrials(); 

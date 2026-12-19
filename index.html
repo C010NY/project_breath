@@ -9,7 +9,7 @@
     <body>
         <div class="app window">
 
-            <section id="home" class="homeView screen active" >
+            <section id="home" class="homeView screen active">
                 <button class="homeStart" onclick="beginTrials(); startTrial()"></button>
                 <button class="homeExplain" onclick="show('breathSystem_1')"></button>
             </section>
@@ -43,21 +43,22 @@
                 </div>
             </section>
 
-            <section class="chooseWindow screen">
-                <button class="method_1">
+            <section id = "choosing" class="chooseWindow screen">
+                <div class="chooseBreath">呼吸方法を選ぼう</div>
+                <button class="method_1" onclick="breathingWindow('4-4-4')">
                     <div class="m_1">4-4-4呼吸</div>
                 </button>
-                <button class="method_2">
+                <button class="method_2" onclick="breathingWindow('4-7-8')">
                     <div class="m_2">4-7-8呼吸</div>
                 </button>
-                <button class="method_3">
+                <button class="method_3" onclick="breathingWindow('丹田呼吸法')">
                     <div class="m_3">丹田呼吸法</div>
                 </button>
             </section>
 
             <section id="breathing" class="defaultWindow screen">
                 <div  class="breathTime">
-                    <div id="breathCount" class="breathTime_In">57</div>
+                    <div id="breathCount" class="breathTime_In">60</div>
                 </div>
                 <div id="breathInstruction" class="instruction"></div>
                 <div class="breathFrame">
@@ -67,6 +68,8 @@
                 </div>
                 <button class="startButton" id="breathStart" onclick="startBreathing()">START</button>
                 <button class="skipButton" onclick="skipBreathing()"></button>
+                <div id = "breathName">丹田呼吸法</div>
+                <button id="selectBreath" class="returnSelect" onclick="show('choosing')"></button>
             </section>
 
             <section id="movie" class="movieWindow screen">

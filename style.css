@@ -182,11 +182,19 @@
       grid-template-rows: repeat(3,1fr);
       grid-template-columns: repeat(3,1fr);
       padding: 5%;
-      background: white;
+      background: #F3FFDA;
+      container-type: inline-size;
+    }
+    .chooseBreath{
+      grid-row: 1;
+      grid-column-start: 1;
+      grid-column-end: 4;
+      font-size: 8cqw;
+      color: black;
     }
     .method_1{
-      grid-row-start: 1;
-      grid-row-end: 3;
+      grid-row-start: 2;
+      grid-row-end: 4;
       grid-column-start: 1;
       grid-column-end: 2;
       height: 90%;
@@ -195,13 +203,14 @@
       padding: 5%;
       border-radius: 5%;
       container-type: inline-size;
+      border: none;
     }
     .m_1{
       height: 100%;
       width: 100%;
       background: white;
       border-radius: 5%;
-      font-size: 20px;
+      font-size: 22cqw;
       color: black;
       display: flex;
       white-space: nowrap;
@@ -209,8 +218,8 @@
       align-items: center;
     }
     .method_2{
-      grid-row-start: 1;
-      grid-row-end: 3;
+      grid-row-start: 2;
+      grid-row-end: 4;
       grid-column-start: 2;
       grid-column-end: 3;
       height: 90%;
@@ -219,13 +228,14 @@
       padding: 5%;
       border-radius: 5%;
       container-type: inline-size;
+      border: none;
     }
     .m_2{
       height: 100%;
       width: 100%;
       background: white;
       border-radius: 5%;
-      font-size: 20px;
+      font-size: 22cqw;
       color: black;
       display: flex;
       white-space: nowrap;
@@ -233,8 +243,8 @@
       align-items: center;
     }
     .method_3{
-      grid-row-start: 1;
-      grid-row-end: 3;
+      grid-row-start: 2;
+      grid-row-end: 4;
       grid-column-start: 3;
       grid-column-end: 4;
       height: 90%;
@@ -243,6 +253,7 @@
       padding: 5%;
       border-radius: 5%;
       container-type: inline-size;
+      border: none;
     }
     .m_3{
       height: 100%;
@@ -591,6 +602,30 @@
       background: #F3FFDA;
       container-type: inline-size;
     }
+    .returnSelect{
+      grid-row: 3;
+      grid-column: 1;
+      position: relative;
+      left: -20%;
+      top: 20%;
+      border-radius: 20%;
+      height: 50%;
+      width: 50%;
+      background: gray;
+      border: none;
+      background-color: transparent;
+      border: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("./images/left.png");
+    }
+    #breathName{
+      grid-row: 3;
+      grid-column: 3;
+      color: black;
+      font-size: 6cqw;
+    }
     .instruction{
       font-size: 8cqw;
     }
@@ -633,6 +668,10 @@
       transition: transform 4s ease-in-out;
     }
     .breath.exhale{
+      transform: scale(.78);
+      transition: transform 4s ease-in-out;
+    }
+    .breath.exhale8{
       transform: scale(.78);
       transition: transform 8s ease-in-out;
     }
