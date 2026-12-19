@@ -11,7 +11,7 @@
 
   let score = 0;
   let count = 0;
-  const TRIALS = 3;//一度のテストで何回やるか
+  const TRIALS = 5;//一度のテストで何回やるか
   const TEST= 3;//何度テストを行うか
   let mode = "baseline";
   let trial = 0, times = [], baseAvg = null, breathType = "", breathDesc = "", timer = null, breathCountdown = null, trialTimer = null, startTime = 0, waiting = false, correctCount = 0, mistakeCount = 0, falseStartCount = 0, reverse = false;
