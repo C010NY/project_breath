@@ -97,6 +97,7 @@
   }
   function beginTrials() {
     trial = 0; times = []; correctCount = 0; mistakeCount = 0; falseStartCount = 0;
+    reset();
     //resetCup();
     show("playing");
   }
