@@ -246,7 +246,7 @@
     let composite = Math.round(speedScore * (accuracy / 100) * 100) / 100;
 
     //if((mode == "baseline" && reverse == false)||(mode != "baseLine" && reverse == true))
-    if (count  <= 1) {
+    if (count != 2) {
       /*baseAvg = a;
       baseAccuracy = accuracy;
       baseMistakes = mistakeCount;
