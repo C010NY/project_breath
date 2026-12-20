@@ -257,6 +257,8 @@
         defaultBreath[0,1] = accuracy;
         defaultBreath[0,2] = mistakeCount;
         defaultBreath[0,3] = falseStartCount;
+        show("choosing");
+        count++;
       }
       if(count == 1){
         scoreContener[1] = score - scoreContener[0];
@@ -264,13 +266,10 @@
         experimentBreath[1] = accuracy;
         experimentBreath[2] = mistakeCount;
         experimentBreath[3] = falseStartCount;
-      }
-      if(count == 0)show("choosing");
-      else {
         show("movie");
         startDefault();
+        count++;
       }
-      count++;
       //if (!reverse) show("breathSelect");
       //else show("breathIntro_b");
     } else {
