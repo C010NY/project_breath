@@ -838,11 +838,11 @@
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
-      background-image: url("./images/slime.png");
+      background-image: none;
     }
 
     #target.ready{
-      background-image: url("./images/slime.png");
+      background-image: none;
       background-color: #F3FFDA;
     }
     #target.red{

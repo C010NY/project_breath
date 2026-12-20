@@ -273,7 +273,7 @@
       //if (!reverse) show("breathSelect");
       //else show("breathIntro_b");
     } else {
-      scoreContener[2] = score - scoreContener[1] - scoreContener[0];
+      scoreContener[2] = score - (scoreContener[1] + scoreContener[0]);
       defaultBreath[1,0] = a;
       defaultBreath[1,1] = accuracy;
       defaultBreath[1,2] = mistakeCount;
