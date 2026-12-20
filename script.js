@@ -241,7 +241,7 @@
 
   async function finishMeasure() {
     let a = times.length ? Math.round(avg(times)) : null;
-    let accuracy = Math.round(correctCount / TRIALS * 100);
+    let accuracy = scorrectCount;
     let speedScore = a ? 1000 / a : 0;
     let composite = Math.round(speedScore * (accuracy / 100) * 100) / 100;
 
