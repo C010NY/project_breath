@@ -72,6 +72,7 @@
   */
   function reset() {
     //mode = "baseline";
+    score = 0;
     count = 0;
     times = [];
     baseAvg = null;
@@ -96,7 +97,6 @@
   }
   function beginTrials() {
     trial = 0; times = []; correctCount = 0; mistakeCount = 0; falseStartCount = 0;
-    score = 0;
     //resetCup();
     show("playing");
   }
