@@ -339,7 +339,8 @@
         `<b>${breathType}</b>：正解率 ${experimentBreath[1]}% ／ ミス ${experimentBreath[2]}回 ／ フライング ${experimentBreath[3]}回<br>` +
         `変化率：${pct !== null ? pct.toFixed(1) + "%" : "比較不能"}（プラスは速くなったことを表します）<br>` +
         `逆順：${reverse}（呼吸後の速さ×正解率。科学的な標準指標ではありません）`;*/
-
+        
+      clearInterval(breathCountdown);
       show("result");
     }
   }
