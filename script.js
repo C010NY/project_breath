@@ -241,7 +241,7 @@
 
   async function finishMeasure() {
     let a = times.length ? Math.round(avg(times)) : null;
-    let accuracy = scorrectCount;
+    let accuracy = correctCount;
     let speedScore = a ? 1000 / a : 0;
     let composite = Math.round(speedScore * (accuracy / 100) * 100) / 100;
 
@@ -257,10 +257,11 @@
         defaultBreath[0,1] = accuracy;
         defaultBreath[0,2] = mistakeCount;
         defaultBreath[0,3] = falseStartCount;
+        console.log("A");
         show("choosing");
         count++;
       }
-      if(count == 1){
+      else if(count == 1){
         scoreContener[1] = score - scoreContener[0];
         experimentBreath[0] = a;
         experimentBreath[1] = accuracy;
