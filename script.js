@@ -90,7 +90,7 @@
 
     timer = null;
     breathCountdown = null;
-    document.getElementById("breathStart").disabled = true;
+    document.getElementById("breathStart").disabled = false;
 
     timer_b = null;
     breathCountdown_b = null;
